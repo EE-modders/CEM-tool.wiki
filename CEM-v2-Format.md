@@ -74,7 +74,7 @@ Next, the CEM file has an array of materials, with the number of materials speci
 
 | Type   | Name          | Description ||
 | ------ | ------------- | ----- | :-: |
-| u32 | length of `name` | it looks like without delimiter in the end (?)
+| u32 | length of `name` | length of `name` + 1 (delimiter `0x00`)
 | string | name          | The name of the material
 | u32    | texture index | The index of the texture used by this material
 | array  | triangle selections | An array of `(u32 offset, u32 length)` pairs for each LOD level | (1)
@@ -108,14 +108,16 @@ After the materials the CEM file has an array of strings corresponding to each t
 
 This is the most important part of the file, containing all the vertex data. CEM files use frame based animation (also known as mesh deformation animation) meaning that instead of having a system of formal bones, animations are created by simply changing the vertices and tag points that the model uses.
 
-| Type   | Name          | Description
-| ------ | ------------- | ----- 
-| f32    | radius squared | Contains the maximum distance from the center point to any vertex, **squared**.
+| Type   | Name          | Description ||
+| ------ | ------------- | ----- | :-: |
+| f32    | radius squared | Contains the maximum distance from the center point to any vertex, **squared** | (1)
 | vertex array | vertices      | The frame's vertices
 | point3 array | tag points | Positions of each tag point
 | 4x4 matrix  | transform | The matrix used to transform the vertices before rendering. Usually the identity matrix.
 | point3 | lower bound | Minimum values for each coordinate, forms the bounding box
 | point3 | upper bound | Maximum values for each coordinate, forms the bounding box
+
+(1) it seems this is being used to calculate the selection range for the object (if you set it to 0, you cannot select the model anymore by clicking on it)
 
 ### Vertices
 
@@ -129,7 +131,10 @@ Each vertex contains position, normal, and texture data.
 
 ### Matrices
 
-4x4 matrices are used to transform vertices. Not entirely sure whether this is column major or row major, but if it's the identity matrix it can be ignored.
+4x4 matrices are used to transform vertices. (see [transformation matrix](https://en.wikipedia.org/wiki/Transformation_matrix) )
+They are in column major and in a homogeneous form. (see [homogeneous coordinates](https://en.wikipedia.org/wiki/Homogeneous_coordinates#Use_in_computer_graphics_and_computer_vision) )
+
+It has to be applied to all vertices, otherwise the child models won't be in the right position or have the right rotation.
 
 The format is an array of 16 `f32`s corresponding to each element.
 
