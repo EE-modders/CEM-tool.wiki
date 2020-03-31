@@ -3,9 +3,9 @@
 
 CEM is the model file format used in Empire Earth.
 
-thanks to @coderbot and the community for the help
+**big** thanks to @coderbot16 and the community for the help
 
-by zocker-160
+by zocker-160 and @coderbot16
 
 ---
 
