@@ -11,7 +11,7 @@ by zocker-160 and @coderbot16
 
 **everything is in little endian**
 
-## important: one CEM file can include multiple files + headers!!
+**important:** one CEM file can include multiple files + headers
 
 
 ## The Header
