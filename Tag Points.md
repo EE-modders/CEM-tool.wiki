@@ -4,15 +4,18 @@
 
 ## Confirmed working
 
-| Name                             | Function                  | Additional notes |
-|:-------------------------------- |:------------------------- |:---------------- |
-| 2dexplosion_XX                   | explosion effect          |                  |
-| 2dfire_XX                        | fire effect               |                  |
-| attack                           |                           |                  |
-| impact_XX                        | impact effect             |                  |
-| light_XXX_XXX_XXX_XXXX_XXXX_XXXX | light effect              | [1]              |
-| water_ripple_X                   | ripple effect when moving | ships only       |
-| weapon_mount_X                   | attack effect             | [2]              |
+| Name                             | Function                      | Additional notes          |
+|:-------------------------------- |:----------------------------- |:------------------------- |
+| 2dexplosion_XX                   | explosion effect              |                           |
+| 2dfire_XX                        | fire effect                   |                           |
+| attack                           | position where enemys fire at | mostly in center of model |
+| blast_wave                       | (?)                           |                           |
+| damage_trail_XX                  | low health effect             | dark smoke                |
+| impact_XX                        | impact effect                 |                           |
+| light_XXX_XXX_XXX_XXXX_XXXX_XXXX | light effect                  | [1]                       |
+| water_ripple_X                   | ripple effect when moving     | ships only                |
+| weapon_mount_X                   | attack effect                 | [2]                       |
+| winter_breath                    | breath effect for horses      | only on winter maps       |
 
 #### [1]:
 
@@ -20,7 +23,7 @@
 
 - RRR, GGG and BBB are RGB values from 0-255 (with `255_255_255` being white)
 
-example: `light_255_255_255_500_2000_100` gives you follwing sequence: white light `100ms WAIT - 500ms ON - 1500ms OFF - 500ms ON - 1500ms OFF .....`
+example: `light_255_255_255_500_2000_100` gives you following sequence: white light `100ms WAIT - 500ms ON - 1500ms OFF - 500ms ON - 1500ms OFF .....`
 
 #### [2]:
 
